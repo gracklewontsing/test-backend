@@ -18,6 +18,12 @@ const structure = {
     ],
 };
 
+/**
+ * Recursive traversal of category structure to get all paths
+ * @param { object } category - current category node eg { id, name, subcategories }
+ * @param { string } currentPath - current path string
+ * @param { string [] } paths - array to collect paths
+ */
 function getCategoryPathsRecursive(category, currentPath, paths) {
     const newPath = currentPath ? `${currentPath}/${category.name}` : category.name;
 
@@ -30,6 +36,12 @@ function getCategoryPathsRecursive(category, currentPath, paths) {
     }
 }
 
+/**
+ * recursive search for category by id returning the category object
+ * @param { object } category - the current category node
+ * @param { number } id - the id to search for
+ * @returns { object | null } - the found category or null
+ */
 function findCategoryByIdRecursive(category, id) {
     if (category.id === id) {
         return category;
@@ -45,12 +57,22 @@ function findCategoryByIdRecursive(category, id) {
     return null;
 }
 
+/**
+ * Handle JSON response with all category paths
+ * @param {object} req 
+ * @param {object} res 
+ */
 export const getCategoryPaths =(req, res) => {
     const paths = [];
     getCategoryPathsRecursive(structure, '', paths);
     res.json(paths);
 }
 
+/**
+ * Handle JSON response with category by id
+ * @param {object} req 
+ * @param {object} res 
+ */
 export const getCategoryById = (req, res) => {
     const { id } = req.params;
     const catId = parseInt(id);
