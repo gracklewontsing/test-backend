@@ -28,7 +28,7 @@ con docker compose:
 1. Asegúrate de tener Docker y Docker Compose instalados.
 2. En la raíz del proyecto, ejecuta:
     ```bash
-    docker-compose up --build
+    docker compose up --build
     ```
 El servidor estará corriendo en `http://localhost:4000`.
 
