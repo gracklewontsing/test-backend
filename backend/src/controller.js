@@ -47,7 +47,6 @@ function findCategoryByIdRecursive(category, id) {
 
 export const getCategoryPaths =(req, res) => {
     const paths = [];
-    console.log('fetching paths...');
     getCategoryPathsRecursive(structure, '', paths);
     res.json(paths);
 }
