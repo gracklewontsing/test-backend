@@ -24,6 +24,14 @@ npm start
 ``` 
 El servidor estará corriendo en `http://localhost:4000`.
 
+con docker compose:
+1. Asegúrate de tener Docker y Docker Compose instalados.
+2. En la raíz del proyecto, ejecuta:
+    ```bash
+    docker-compose up --build
+    ```
+El servidor estará corriendo en `http://localhost:4000`.
+
 ## Endpoints Disponibles
 - `GET /categories`: Devuelve todas las rutas completas de las categorías.
 - `GET /categories/:id`: Devuelve la categoría correspondiente al ID proporcionado.
