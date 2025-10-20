@@ -7,7 +7,10 @@ const structure = {
             name: "Computadoras",
             subcategories: [
                 { id: 5, name: "Laptops", subcategories: [] },
-                { id: 6, name: "Desktops", subcategories: [] },
+                {
+                    id: 6, name: "Desktops", subcategories: [
+                        { id: 7, name: "Gaming", subcategories: [] },
+                ] },
             ],
         },
         { id: 3, name: "Celulares", subcategories: [] },
@@ -27,9 +30,35 @@ function getCategoryPathsRecursive(category, currentPath, paths) {
     }
 }
 
+function findCategoryByIdRecursive(category, id) {
+    if (category.id === id) {
+        return category;
+    }
+    if (category.subcategories) {
+        for (const sub of category.subcategories) {
+            const result = findCategoryByIdRecursive(sub, id);
+            if (result) {
+                return result;
+            }
+        }
+    }
+    return null;
+}
+
 export const getCategoryPaths =(req, res) => {
     const paths = [];
     console.log('fetching paths...');
     getCategoryPathsRecursive(structure, '', paths);
     res.json(paths);
+}
+
+export const getCategoryById = (req, res) => {
+    const { id } = req.params;
+    const catId = parseInt(id);
+    const category = findCategoryByIdRecursive(structure, catId);
+    if (category) {
+        res.json(category);
+    } else {
+        res.status(404).json({ error: "Category not found" });
+    }
 }
