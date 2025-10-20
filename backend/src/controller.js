@@ -54,6 +54,9 @@ export const getCategoryPaths =(req, res) => {
 export const getCategoryById = (req, res) => {
     const { id } = req.params;
     const catId = parseInt(id);
+    if (isNaN(catId)) {
+        return res.status(400).json({ error: "Invalid category ID" });
+    }
     const category = findCategoryByIdRecursive(structure, catId);
     if (category) {
         res.json(category);
